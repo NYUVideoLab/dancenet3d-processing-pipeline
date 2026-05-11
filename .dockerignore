@@ -1,0 +1,7 @@
+__pycache__/
+.git
+.gitignore
+.DS_Store
+*.md
+!README.md
+terminal_output/

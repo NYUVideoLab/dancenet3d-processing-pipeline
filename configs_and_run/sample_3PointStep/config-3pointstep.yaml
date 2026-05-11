@@ -1,0 +1,75 @@
+# Dance Motion Capture Processing Configuration
+#
+# These paths are Docker container paths that correspond to the volume mounts
+# defined in run.sh. When running locally (outside Docker), update them to
+# point to your actual filesystem locations.
+
+# OpenMVS configuration overrides
+openmvs:
+  start_frame: null
+  end_frame: null
+  skip_existing: 0
+  reconstruction_params:
+    densify:
+      # Lower number = higher quality (0..2)
+      resolution_level: 1
+      # You can tighten or relax these depending on image resolution
+      min_resolution: 1280
+      max_resolution: 1280
+      number_views: 0
+      number_views_fuse: 3
+      verbosity: 0
+      remove_dmaps: 1
+      estimate_roi: 0
+      crop_to_roi: 0
+
+# calibration configuration overrides
+# only used if phase is calibration or all
+calibration:
+  corner_threshold: 12 # number of corners to be detected for a valid frame
+  rms_threshold: 0.5 # rms threshold for a valid frame
+
+images_and_masks:
+  start_frame: null
+  end_frame: null
+  video_mode: true           # Per-frame segmentation (default); set true for temporal consistency
+  video_prompt_frame: null    # Only used when video_mode is true
+  single_camera: null         # Process only this camera ID (e.g., "1362"), null for all cameras
+  skip_image_conversion: false  # Set true to skip image extraction, run segmentation only
+  # SAM3 mask extraction parameters
+  sam3:
+    # Foreground prompts - list of prompts with individual settings
+    prompts:
+      - text_prompt: "A human in the foreground."
+        confidence_threshold: 0.7
+        score_ratio: 0.2
+    # Background prompts - list of prompts for subtraction
+    bg_prompts:
+      - text_prompt: "black curtain"
+        min_confidence: 0.2
+    # Global settings
+    bg_subtract_threshold: 0      # Apply background subtraction when max_score < this (0 = disabled)
+    min_fallback_score: 0.003     # Minimum absolute score in fallback mode
+    min_component_ratio: 0        # Keep components >= this ratio of largest (1.0 = only largest)
+    morph_close_size: 7          # Morphological closing kernel size (0 = disabled)
+
+# DO NOT CHANGE THESE PATHS UNLESS YOU KNOW WHAT YOU ARE DOING
+# Option 1: Use existing calibration result
+existing_calibration_path: "/data/existing_calibrations"  # Path to existing poses directory
+
+# Option 2: Run calibration from scratch
+# Calibration sequences - list all calibration datasets
+calibration_sequences:
+  - name: "cali1"
+    path: "/data/raw_calibration_1"
+  - name: "cali2"
+    path: "/data/raw_calibration_2"
+
+# Root path for calibration merge (usually one of the calibration paths) - only used if running calibration
+calibration_merge_root: "/data/raw_calibration_1"
+
+# Main raw data path for processing
+raw_data_path: "/data/input"
+
+# Base output directory (will be mounted as volume)
+output_base_path: "/data/output"
