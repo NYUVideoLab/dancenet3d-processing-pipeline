@@ -2,7 +2,9 @@
 
 Multi-camera dance motion capture processing pipeline. Handles camera calibration, image/mask generation, depth estimation, and point cloud reconstruction from synchronized multi-view camera data.
 
-This is the processing code behind the [DanceNet3D dataset](https://huggingface.co/datasets/NYU-VideoLab/DanceNet3D).
+This is the processing code behind the [DanceNet3D dataset](https://huggingface.co/datasets/nyuvideolab/danceNet3D).
+
+Our paper is published at 3DMV @ CVPR [link](https://openaccess.thecvf.com/content/CVPR2026W/3DMV/papers/Wei_DanceNet3D_A_3D_Dance_Dataset_with_Multi-View_Videos_and_3DGS_CVPRW_2026_paper.pdf).
 
 ## Requirements
 
@@ -150,6 +152,18 @@ Place the generated `.cube` files in `color_lut/` and they will be automatically
 - **SAM3 model weights** (`sam3.pt`, ~3.3GB) are not included. Place them at `dance_code/data_preprocess/dataset-prep/submodule/sam3/sam3.pt`.
 - **OpenMVS binaries** (non-Docker): Set the `OPENMVS_BIN_DIR` environment variable or ensure `InterfaceCOLMAP` and `DensifyPointCloud` are on your PATH.
 - All images are rotated 90 degrees clockwise to portrait orientation after undistortion.
+
+## Citation
+
+```bibtex
+@inproceedings{wei2026dancenet3d,
+  title     = {DanceNet3D: A 3D Dance Dataset with Multi-View Videos and 3DGS Reconstructions},
+  author    = {Wei, Shihang and Li, Mingjian and Gong, Ran and Hu, Yueyu and Wang, Yao},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)},
+  year      = {2026},
+  note      = {Equal contribution: Shihang Wei and Mingjian Li}
+}
+``` 
 
 ## Authors
 
